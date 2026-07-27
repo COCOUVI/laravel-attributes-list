@@ -18,20 +18,18 @@ $this->app->bind(PaymentGateway::class, function ($container) {
 ```
 
 ```php
-use Illuminate\Container\Attributes\Bind;
 use Illuminate\Container\Attributes\BindWhen;
 
 // After:
 #[BindWhen(BetaPaymentGateway::class, static function ($container) {
     return $container->make('config')->get('features.payments.beta');
 })]
-#[Bind(StripePaymentGateway::class)]
 interface PaymentGateway
 {
 }
 ```
 
-The callback receives the container, so the condition can depend on configuration, feature flags, or another value resolvable at runtime. `#[BindWhen]` is repeatable; conditional bindings are evaluated in declaration order and can be placed before a default `#[Bind]` fallback.
+The callback receives the container, so the condition can depend on configuration, feature flags, or another value resolvable at runtime. `#[BindWhen]` is repeatable and conditional bindings are evaluated in declaration order.
 
 > **Note:** Closures in attribute arguments require PHP 8.5.
 
